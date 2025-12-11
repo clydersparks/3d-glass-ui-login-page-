@@ -1,0 +1,88 @@
+
+    body { font-family: 'Outfit', sans-serif; }
+
+    /* --- 1. DYNAMIC BACKGROUND --- */
+    .animated-bg {
+        background: radial-gradient(at 0% 0%, hsla(253,16%,7%,1) 0, transparent 50%), 
+                    radial-gradient(at 50% 0%, hsla(225,39%,30%,1) 0, transparent 50%), 
+                    radial-gradient(at 100% 0%, hsla(339,49%,30%,1) 0, transparent 50%);
+        background-size: 200% 200%;
+        animation: gradient-move 15s ease infinite;
+    }
+    
+    @keyframes gradient-move {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    /* --- 2. GLASS MATERIAL (NOISE & GLOSS) --- */
+    .glass-card {
+        background: rgba(255, 255, 255, 0.03);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        /* Subtle noise texture for realism */
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+    }
+
+    /* The shiny border reflection */
+    .glass-card::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        padding: 1px;
+        background: linear-gradient(135deg, rgba(255,255,255,0.4), rgba(255,255,255,0));
+        -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        pointer-events: none;
+    }
+
+    /* --- 3. NEUMORPHIC INPUTS (Sunken) --- */
+    .neu-input {
+        background: rgba(0, 0, 0, 0.2);
+        box-shadow: inset 2px 2px 8px rgba(0, 0, 0, 0.2), 
+                    inset -1px -1px 4px rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        transition: all 0.3s ease;
+    }
+    
+    .neu-input:focus-within {
+        background: rgba(0, 0, 0, 0.3);
+        box-shadow: inset 2px 2px 8px rgba(0, 0, 0, 0.4), 
+                    0 0 15px rgba(139, 92, 246, 0.3); /* Purple Glow */
+        border-color: rgba(139, 92, 246, 0.5);
+    }
+
+    /* --- 4. NEUMORPHIC BUTTON (Floating) --- */
+    .neu-button {
+        background: linear-gradient(145deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+        box-shadow: 5px 5px 15px rgba(0,0,0,0.2), 
+                    -5px -5px 15px rgba(255,255,255,0.05);
+        border: 1px solid rgba(255,255,255,0.1);
+        transition: all 0.2s ease;
+    }
+    
+    .neu-button:active {
+        transform: scale(0.98);
+        box-shadow: inset 3px 3px 8px rgba(0,0,0,0.3), 
+                    inset -3px -3px 8px rgba(255,255,255,0.05);
+    }
+
+    /* --- 5. TOGGLE SWITCH --- */
+    .toggle-checkbox:checked {
+        right: 0;
+        border-color: #8B5CF6;
+    }
+    .toggle-checkbox:checked + .toggle-label {
+        background-color: #8B5CF6;
+    }
+    
+    /* 3D Tilt Wrapper */
+    .tilt-card {
+        transform-style: preserve-3d;
+        transform: perspective(1000px);
+    }
